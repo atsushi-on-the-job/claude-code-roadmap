@@ -1,0 +1,1857 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Claude Code マスターロードマップ</title>
+  <style>
+    :root {
+      --bg: #f8f7ff;
+      --bg2: #f0effe;
+      --surface: #ffffff;
+      --surface2: #f4f3ff;
+      --surface3: #ede9fe;
+      --accent: #6d28d9;
+      --accent2: #7c3aed;
+      --accent3: #8b5cf6;
+      --accent-light: #ede9fe;
+      --cyan: #0891b2;
+      --cyan-light: #e0f2fe;
+      --green: #059669;
+      --green-light: #d1fae5;
+      --orange: #d97706;
+      --orange-light: #fef3c7;
+      --pink: #db2777;
+      --pink-light: #fce7f3;
+      --red: #dc2626;
+      --red-light: #fee2e2;
+      --text: #1e1b4b;
+      --text-secondary: #4c4a8a;
+      --text-muted: #6b7280;
+      --border: #e5e7eb;
+      --border-accent: #c4b5fd;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.05);
+      --shadow: 0 4px 16px rgba(109,40,217,0.08), 0 2px 8px rgba(0,0,0,0.06);
+      --shadow-lg: 0 12px 40px rgba(109,40,217,0.12), 0 4px 16px rgba(0,0,0,0.08);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', 'Helvetica Neue', 'Hiragino Sans', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    /* Subtle dot pattern */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(109,40,217,0.06) 1px, transparent 1px);
+      background-size: 28px 28px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ===== NAV ===== */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(248,247,255,0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .nav-logo {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--accent);
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2px;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .nav-link:hover {
+      background: var(--surface3);
+      color: var(--accent);
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      text-align: center;
+      padding: 72px 24px 56px;
+      position: relative;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-light);
+      border: 1px solid var(--border-accent);
+      border-radius: 100px;
+      padding: 6px 18px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 24px;
+      animation: fadeInDown 0.5s ease;
+    }
+
+    .hero-badge .dot {
+      width: 6px; height: 6px;
+      background: var(--accent);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.6); }
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 60px);
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 16px;
+      color: var(--text);
+      letter-spacing: -1px;
+      animation: fadeInDown 0.5s ease 0.1s both;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(135deg, var(--accent) 0%, #a855f7 60%, var(--cyan) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: var(--text-muted);
+      max-width: 560px;
+      margin: 0 auto 40px;
+      line-height: 1.75;
+      animation: fadeInDown 0.5s ease 0.2s both;
+    }
+
+    .phase-pills {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      animation: fadeInDown 0.5s ease 0.3s both;
+    }
+
+    .phase-pill {
+      padding: 7px 16px;
+      border-radius: 100px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.25s;
+      border: 1.5px solid;
+    }
+
+    .phase-pill:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+    .pp1 { background: var(--accent-light); border-color: var(--border-accent); color: var(--accent); }
+    .pp2 { background: var(--cyan-light); border-color: #7dd3fc; color: var(--cyan); }
+    .pp3 { background: var(--green-light); border-color: #6ee7b7; color: var(--green); }
+    .pp4 { background: var(--orange-light); border-color: #fcd34d; color: var(--orange); }
+    .pp5 { background: var(--pink-light); border-color: #f9a8d4; color: var(--pink); }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== WHY SECTION ===== */
+    .why-section {
+      margin: 0 0 72px;
+    }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .section-label::before {
+      content: '';
+      width: 20px; height: 2px;
+      background: var(--accent);
+      border-radius: 1px;
+    }
+
+    .why-heading {
+      font-size: clamp(24px, 4vw, 40px);
+      font-weight: 900;
+      color: var(--text);
+      line-height: 1.2;
+      margin-bottom: 12px;
+      letter-spacing: -0.5px;
+    }
+
+    .why-sub {
+      font-size: 16px;
+      color: var(--text-muted);
+      max-width: 680px;
+      margin-bottom: 48px;
+      line-height: 1.75;
+    }
+
+    /* Comparison table */
+    .comparison-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      margin-bottom: 48px;
+    }
+
+    .comparison-header {
+      display: grid;
+      grid-template-columns: 200px 1fr 1fr;
+      background: var(--surface2);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .comp-col-head {
+      padding: 16px 24px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .comp-col-head.webapp {
+      background: #fef9f9;
+      color: #9f1239;
+      border-left: 1px solid var(--border);
+    }
+
+    .comp-col-head.claude {
+      background: var(--accent-light);
+      color: var(--accent);
+      border-left: 1px solid var(--border);
+    }
+
+    .comp-col-head.claude .badge-new {
+      display: inline-block;
+      background: var(--accent);
+      color: white;
+      font-size: 9px;
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    .comp-row {
+      display: grid;
+      grid-template-columns: 200px 1fr 1fr;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.2s;
+    }
+
+    .comp-row:last-child { border-bottom: none; }
+    .comp-row:hover { background: var(--bg2); }
+
+    .comp-cell {
+      padding: 16px 24px;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .comp-cell.label {
+      font-weight: 700;
+      color: var(--text-secondary);
+      font-size: 13px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .comp-cell.label .icon { font-size: 16px; flex-shrink: 0; }
+
+    .comp-cell.webapp {
+      color: #be185d;
+      background: #fffbfb;
+      border-left: 1px solid var(--border);
+    }
+
+    .comp-cell.claude-cell {
+      color: #4c1d95;
+      background: #fdfcff;
+      border-left: 1px solid var(--border);
+      font-weight: 500;
+    }
+
+    .comp-cell.claude-cell strong { color: var(--accent); }
+
+    /* Why cards */
+    .why-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-bottom: 48px;
+    }
+
+    .why-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .why-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+    }
+
+    .why-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--border-accent);
+    }
+
+    .wc1::before { background: linear-gradient(90deg, var(--accent), #a855f7); }
+    .wc2::before { background: linear-gradient(90deg, var(--cyan), #38bdf8); }
+    .wc3::before { background: linear-gradient(90deg, var(--green), #34d399); }
+    .wc4::before { background: linear-gradient(90deg, var(--orange), #fbbf24); }
+
+    .why-card-icon {
+      font-size: 36px;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .why-card-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .why-card-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    /* Quote block */
+    .insight-box {
+      background: linear-gradient(135deg, var(--accent-light), var(--cyan-light));
+      border: 1px solid var(--border-accent);
+      border-radius: 16px;
+      padding: 32px 36px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .insight-box::before {
+      content: '"';
+      font-size: 120px;
+      color: rgba(109,40,217,0.08);
+      position: absolute;
+      top: -20px;
+      left: 16px;
+      font-family: Georgia, serif;
+      line-height: 1;
+    }
+
+    .insight-text {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.6;
+      margin-bottom: 8px;
+      position: relative;
+    }
+
+    .insight-text span { color: var(--accent); }
+
+    .insight-sub {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    /* Evolution diagram */
+    .evolution-strip {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 48px;
+    }
+
+    .evo-step {
+      flex: 1;
+      padding: 24px 20px;
+      text-align: center;
+      position: relative;
+      transition: background 0.2s;
+    }
+
+    .evo-step:hover { background: var(--bg2); }
+
+    .evo-step:not(:last-child)::after {
+      content: '→';
+      position: absolute;
+      right: -10px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 20px;
+      color: var(--border-accent);
+      z-index: 2;
+      font-weight: 700;
+    }
+
+    .evo-step-icon { font-size: 28px; margin-bottom: 8px; }
+    .evo-step-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 4px; }
+    .evo-step-title { font-size: 14px; font-weight: 700; color: var(--text); }
+    .evo-step-sub { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+
+    .evo-step.highlight { background: var(--accent-light); }
+    .evo-step.highlight .evo-step-title { color: var(--accent); }
+
+    /* ===== SECTION DIVIDER ===== */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: 56px 0 48px;
+    }
+
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .divider-text {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+      padding: 6px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+    }
+
+    /* ===== PHASE SECTIONS ===== */
+    .phase-section {
+      margin-bottom: 56px;
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .phase-section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .phase-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .phase-num {
+      width: 48px; height: 48px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 900;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .ph1 .phase-num { background: var(--accent-light); color: var(--accent); }
+    .ph2 .phase-num { background: var(--cyan-light); color: var(--cyan); }
+    .ph3 .phase-num { background: var(--green-light); color: var(--green); }
+    .ph4 .phase-num { background: var(--orange-light); color: var(--orange); }
+    .ph5 .phase-num { background: var(--pink-light); color: var(--pink); }
+
+    .phase-title-block h2 {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+
+    .ph1 .phase-title-block h2 { color: var(--accent); }
+    .ph2 .phase-title-block h2 { color: var(--cyan); }
+    .ph3 .phase-title-block h2 { color: var(--green); }
+    .ph4 .phase-title-block h2 { color: var(--orange); }
+    .ph5 .phase-title-block h2 { color: var(--pink); }
+
+    .phase-title-block p {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .duration-chip {
+      margin-left: auto;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 4px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    /* ===== CARDS ===== */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.34, 1.4, 0.64, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .ph1 .card::after { background: linear-gradient(90deg, var(--accent), #a855f7); }
+    .ph2 .card::after { background: linear-gradient(90deg, var(--cyan), #38bdf8); }
+    .ph3 .card::after { background: linear-gradient(90deg, var(--green), #34d399); }
+    .ph4 .card::after { background: linear-gradient(90deg, var(--orange), #fbbf24); }
+    .ph5 .card::after { background: linear-gradient(90deg, var(--pink), #f472b6); }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: var(--border-accent);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .card:hover::after { opacity: 1; }
+
+    .ph2 .card:hover { border-color: #7dd3fc; }
+    .ph3 .card:hover { border-color: #6ee7b7; }
+    .ph4 .card:hover { border-color: #fcd34d; }
+    .ph5 .card:hover { border-color: #f9a8d4; }
+
+    .card-difficulty {
+      position: absolute;
+      top: 14px; right: 14px;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .ph1 .card-difficulty { background: var(--accent-light); color: var(--accent); }
+    .ph2 .card-difficulty { background: var(--cyan-light); color: var(--cyan); }
+    .ph3 .card-difficulty { background: var(--green-light); color: var(--green); }
+    .ph4 .card-difficulty { background: var(--orange-light); color: var(--orange); }
+    .ph5 .card-difficulty { background: var(--pink-light); color: var(--pink); }
+
+    .card-icon { font-size: 28px; margin-bottom: 10px; display: block; }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .card-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.65;
+      margin-bottom: 14px;
+    }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .tag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    .ph1 .tag { background: var(--accent-light); color: var(--accent); }
+    .ph2 .tag { background: var(--cyan-light); color: var(--cyan); }
+    .ph3 .tag { background: var(--green-light); color: var(--green); }
+    .ph4 .tag { background: var(--orange-light); color: var(--orange); }
+    .ph5 .tag { background: var(--pink-light); color: var(--pink); }
+
+    /* Expand detail */
+    .card-expand-hint {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 10px;
+    }
+
+    .card-expand-hint .arrow {
+      display: inline-block;
+      transition: transform 0.3s;
+    }
+
+    .card.expanded .card-expand-hint .arrow { transform: rotate(90deg); }
+
+    .card-detail {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease;
+    }
+
+    .card.expanded .card-detail { max-height: 600px; }
+
+    .card-detail-inner {
+      border-top: 1px solid var(--border);
+      margin-top: 14px;
+      padding-top: 14px;
+    }
+
+    .checklist {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .checklist li::before {
+      content: '▸';
+      flex-shrink: 0;
+      margin-top: 1px;
+      font-size: 11px;
+    }
+
+    .ph1 .checklist li::before { color: var(--accent); }
+    .ph2 .checklist li::before { color: var(--cyan); }
+    .ph3 .checklist li::before { color: var(--green); }
+    .ph4 .checklist li::before { color: var(--orange); }
+    .ph5 .checklist li::before { color: var(--pink); }
+
+    .code-block {
+      background: #1e1b4b;
+      border-radius: 10px;
+      padding: 14px;
+      font-family: 'Fira Code', 'Consolas', monospace;
+      font-size: 12px;
+      color: #c4b5fd;
+      margin-top: 12px;
+      overflow-x: auto;
+      line-height: 1.7;
+    }
+
+    .code-block .kw { color: #a78bfa; }
+    .code-block .str { color: #6ee7b7; }
+    .code-block .comment { color: #6366f1; opacity: 0.6; }
+
+    /* ===== SKILL MAP ===== */
+    .skill-map {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px;
+      margin: 0 0 56px;
+      box-shadow: var(--shadow);
+    }
+
+    .skill-map-title {
+      text-align: center;
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 28px;
+      color: var(--text);
+    }
+
+    .skill-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 700px) {
+      .skill-grid { grid-template-columns: repeat(3, 1fr); }
+      .cards-grid { grid-template-columns: 1fr; }
+      .comparison-header, .comp-row { grid-template-columns: 1fr; }
+      .comp-col-head.label, .comp-cell.label { display: none; }
+      .evolution-strip { flex-direction: column; }
+      .evo-step:not(:last-child)::after { content: '↓'; right: auto; top: auto; bottom: -12px; left: 50%; transform: translateX(-50%); }
+    }
+
+    .skill-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 16px 8px;
+      background: var(--surface2);
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      cursor: pointer;
+      transition: all 0.25s;
+      text-align: center;
+    }
+
+    .skill-node:hover {
+      border-color: var(--border-accent);
+      background: var(--accent-light);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow);
+    }
+
+    .skill-node-icon { font-size: 22px; }
+    .skill-node-name { font-size: 11px; font-weight: 700; color: var(--text-secondary); }
+
+    .skill-node-level {
+      font-size: 9px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+    }
+
+    .lvl-1 { background: var(--accent-light); color: var(--accent); }
+    .lvl-2 { background: var(--cyan-light); color: var(--cyan); }
+    .lvl-3 { background: var(--green-light); color: var(--green); }
+    .lvl-4 { background: var(--orange-light); color: var(--orange); }
+    .lvl-5 { background: var(--pink-light); color: var(--pink); }
+
+    /* ===== TOOLS TABS ===== */
+    .tools-section {
+      margin-bottom: 56px;
+    }
+
+    .tools-tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      padding: 8px 18px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--accent-light);
+      border-color: var(--border-accent);
+      color: var(--accent);
+    }
+
+    .tool-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 10px;
+    }
+
+    .tool-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      text-align: center;
+      transition: all 0.25s;
+      cursor: pointer;
+    }
+
+    .tool-card:hover {
+      border-color: var(--border-accent);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow);
+    }
+
+    .tool-card-icon { font-size: 26px; margin-bottom: 8px; }
+    .tool-card-name { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 4px; font-family: monospace; }
+    .tool-card-desc { font-size: 12px; color: var(--text-muted); }
+
+    /* ===== GOAL BOX ===== */
+    .goal-box {
+      background: linear-gradient(135deg, #fdf4ff, #eff6ff, #f0fdf4);
+      border: 1px solid var(--border-accent);
+      border-radius: 24px;
+      padding: 48px 40px;
+      text-align: center;
+      margin-bottom: 56px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .goal-box::before {
+      content: '🏆';
+      font-size: 100px;
+      position: absolute;
+      right: -16px;
+      bottom: -24px;
+      opacity: 0.07;
+    }
+
+    .goal-box h2 {
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--text);
+      margin-bottom: 12px;
+      letter-spacing: -0.5px;
+    }
+
+    .goal-box h2 span { color: var(--accent); }
+
+    .goal-box > p {
+      color: var(--text-muted);
+      font-size: 15px;
+      max-width: 500px;
+      margin: 0 auto 32px;
+      line-height: 1.75;
+    }
+
+    .goal-items {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .goal-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .goal-item-icon {
+      width: 56px; height: 56px;
+      background: var(--surface);
+      border: 1.5px solid var(--border-accent);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .goal-item-text {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-align: center;
+      max-width: 90px;
+      line-height: 1.4;
+    }
+
+    /* ===== SCROLLBAR ===== */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--border-accent); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--accent3); }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-logo">⚡ Claude Code ロードマップ</div>
+  <div class="nav-links">
+    <div class="nav-link" onclick="scrollTo('why')">なぜすごいのか</div>
+    <div class="nav-link" onclick="scrollTo('phase1')">Phase 1</div>
+    <div class="nav-link" onclick="scrollTo('phase2')">Phase 2</div>
+    <div class="nav-link" onclick="scrollTo('phase3')">Phase 3</div>
+    <div class="nav-link" onclick="scrollTo('phase4')">Phase 4</div>
+    <div class="nav-link" onclick="scrollTo('phase5')">Phase 5</div>
+    <div class="nav-link" onclick="scrollTo('skills')">スキルマップ</div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge"><span class="dot"></span>AI-Powered Workflow Mastery</div>
+  <h1>Claude Code<br><span>マスターロードマップ</span></h1>
+  <p>AIを「使う」から「指揮する」へ。<br>業務効率を劇的に変える完全ガイド。</p>
+  <div class="phase-pills">
+    <div class="phase-pill pp1" onclick="scrollTo('phase1')">🌱 Phase 1: 基礎セットアップ</div>
+    <div class="phase-pill pp2" onclick="scrollTo('phase2')">⚡ Phase 2: 基本操作</div>
+    <div class="phase-pill pp3" onclick="scrollTo('phase3')">🔧 Phase 3: Skill構築</div>
+    <div class="phase-pill pp4" onclick="scrollTo('phase4')">🤖 Phase 4: AI管理</div>
+    <div class="phase-pill pp5" onclick="scrollTo('phase5')">🏆 Phase 5: アプリ構築</div>
+  </div>
+</section>
+
+<!-- ===== WHY CLAUDE CODE ===== -->
+<div class="container">
+  <section class="why-section" id="why">
+    <div class="section-label">Why Claude Code</div>
+    <h2 class="why-heading">なぜ Claude Code は<br>これほど革命的なのか</h2>
+    <p class="why-sub">
+      従来のWebアプリは「決まった操作しかできない道具」です。Claude Code は違います。
+      自然言語で意図を伝えるだけで、AIが考え・判断し・実行する。これはツールではなく、<strong>AIチームメンバー</strong>です。
+    </p>
+
+    <!-- Evolution strip -->
+    <div class="evolution-strip" style="margin-bottom:40px;">
+      <div class="evo-step">
+        <div class="evo-step-icon">🖥️</div>
+        <div class="evo-step-label">時代 1</div>
+        <div class="evo-step-title">静的Webサイト</div>
+        <div class="evo-step-sub">情報を見るだけ</div>
+      </div>
+      <div class="evo-step">
+        <div class="evo-step-icon">📱</div>
+        <div class="evo-step-label">時代 2</div>
+        <div class="evo-step-title">WebアプリSaaS</div>
+        <div class="evo-step-sub">決まった操作をする</div>
+      </div>
+      <div class="evo-step">
+        <div class="evo-step-icon">🤖</div>
+        <div class="evo-step-label">時代 3</div>
+        <div class="evo-step-title">ChatGPT / Claude.ai</div>
+        <div class="evo-step-sub">AIと会話する</div>
+      </div>
+      <div class="evo-step highlight">
+        <div class="evo-step-icon">⚡</div>
+        <div class="evo-step-label">時代 4 ← 今ここ</div>
+        <div class="evo-step-title">Claude Code</div>
+        <div class="evo-step-sub">AIが自律的に動く</div>
+      </div>
+    </div>
+
+    <!-- Comparison table -->
+    <div class="comparison-wrap">
+      <div class="comparison-header">
+        <div class="comp-col-head">比較項目</div>
+        <div class="comp-col-head webapp">🌐 従来の Web アプリ</div>
+        <div class="comp-col-head claude">⚡ Claude Code <span class="badge-new">NEW</span></div>
+      </div>
+
+      <div class="comp-row">
+        <div class="comp-cell label"><span class="icon">🎯</span>操作方法</div>
+        <div class="comp-cell webapp">ボタン・フォームを操作する。<br>できることは開発者が決めた範囲のみ。</div>
+        <div class="comp-cell claude-cell"><strong>自然言語で「意図」を伝えるだけ。</strong><br>やり方は AI が自分で考えて実行する。</div>
+      </div>
+
+      <div class="comp-row">
+        <div class="comp-cell label"><span class="icon">🔧</span>カスタマイズ性</div>
+        <div class="comp-cell webapp">機能追加は開発者待ち。<br>SaaS は設定範囲内での調整しかできない。</div>
+        <div class="comp-cell claude-cell"><strong>Skill を書けば即座に新機能を追加。</strong><br>自分の業務に完全に合わせた AI を作れる。</div>
+      </div>
+
+      <div class="comp-row">
+        <div class="comp-cell label"><span class="icon">🔗</span>連携・統合</div>
+        <div class="comp-cell webapp">APIやZapierで繋ぐが、設定が複雑。<br>データの流れを人間が設計する必要がある。</div>
+        <div class="comp-cell claude-cell"><strong>MCP で外部サービスに自動接続。</strong><br>「Slack に投稿して」と言えば繋がる。</div>
+      </div>
+
+      <div class="comp-row">
+        <div class="comp-cell label"><span class="icon">🧠</span>判断・推論</div>
+        <div class="comp-cell webapp">条件分岐は事前に全て定義が必要。<br>想定外のケースはエラーかスルー。</div>
+        <div class="comp-cell claude-cell"><strong>文脈を読んで自律的に判断する。</strong><br>曖昧な状況も「意味」で解釈して対処。</div>
+      </div>
+
+      <div class="comp-row">
+        <div class="comp-cell label"><span class="icon">🔄</span>自動化</div>
+        <div class="comp-cell webapp">定型作業はRPA等で自動化可能。<br>ただし変化に弱く、メンテが大変。</div>
+        <div class="comp-cell claude-cell"><strong>変化に強い自動化。</strong><br>フォーマットが変わっても AI が適応する。</div>
+      </div>
+
+      <div class="comp-row">
+        <div class="comp-cell label"><span class="icon">📈</span>自己進化</div>
+        <div class="comp-cell webapp">改善は開発者がコードを書いて対応。<br>バージョンアップを待つ受け身のサイクル。</div>
+        <div class="comp-cell claude-cell"><strong>Skill を改善するたびに全実行が向上。</strong><br>フィードバックループで自己進化するシステム。</div>
+      </div>
+
+      <div class="comp-row">
+        <div class="comp-cell label"><span class="icon">💰</span>コスト構造</div>
+        <div class="comp-cell webapp">月額固定費 + 開発費 + 保守費。<br>使わなくても費用が発生する。</div>
+        <div class="comp-cell claude-cell"><strong>実行した分だけのAPI費用のみ。</strong><br>Skill が増えるほど ROI が上がる構造。</div>
+      </div>
+    </div>
+
+    <!-- Why cards -->
+    <div class="why-cards">
+      <div class="why-card wc1">
+        <span class="why-card-icon">🧠</span>
+        <div class="why-card-title">コードより賢い「意味理解」</div>
+        <div class="why-card-desc">
+          従来のコードは<strong>「何をするか」</strong>を全て明示的に書く必要があります。Claude Code は<strong>「何を達成したいか」</strong>を理解し、手順を自分で組み立てます。プログラマーでなくてもシステムを構築できる時代が来ました。
+        </div>
+      </div>
+
+      <div class="why-card wc2">
+        <span class="why-card-icon">🤝</span>
+        <div class="why-card-title">AIが「チームメンバー」として動く</div>
+        <div class="why-card-desc">
+          ChatGPTは「質問に答えるAI」です。Claude Code は<strong>ファイルを読み・コードを書き・コマンドを実行し・結果をファイルに保存する</strong>。単なる会話相手ではなく、実際に手を動かす仕事仲間です。
+        </div>
+      </div>
+
+      <div class="why-card wc3">
+        <span class="why-card-icon">♾️</span>
+        <div class="why-card-title">Skill が増えるほど価値が加速</div>
+        <div class="why-card-desc">
+          SaaS は機能が固定されています。Claude Code は<strong>Skill を追加するたびに自分専用AIが賢くなります</strong>。日報作成・PR レビュー・データ分析…自分の業務に特化したAIへと育てていける唯一のシステムです。
+        </div>
+      </div>
+
+      <div class="why-card wc4">
+        <span class="why-card-icon">🚀</span>
+        <div class="why-card-title">基盤モデルの進化を全部享受</div>
+        <div class="why-card-desc">
+          コードで実装したシステムはモデル進化の恩恵を受けません。Skill（自然言語）で書いたシステムは<strong>Claude が賢くなるほど自動的に性能が上がります</strong>。Big Tech の研究開発費が、あなたの業務改善に直結します。
+        </div>
+      </div>
+    </div>
+
+    <!-- Insight -->
+    <div class="insight-box">
+      <div class="insight-text">
+        「コードは<span>どこで使うかを定義する</span>もの。<br>判断・解釈・生成は、全て <span>LLM のデフォルト</span>。」
+      </div>
+      <div class="insight-sub">— LLM as a Workflow の根本思想。AIを道具として使うのではなく、AIをデフォルトとしてシステムを設計する。</div>
+    </div>
+  </section>
+
+  <div class="divider"><span class="divider-text">📍 ロードマップ スタート</span></div>
+
+  <!-- ===== PHASE 1 ===== -->
+  <section class="phase-section ph1" id="phase1">
+    <div class="phase-header">
+      <div class="phase-num">1</div>
+      <div class="phase-title-block">
+        <h2>🌱 基礎セットアップ</h2>
+        <p>Claude Code を動かす環境を整える</p>
+      </div>
+      <div class="duration-chip">⏱ Week 1</div>
+    </div>
+    <div class="cards-grid">
+
+      <div class="card" onclick="toggleCard(this)">
+        <span class="card-difficulty">必須</span>
+        <span class="card-icon">💻</span>
+        <div class="card-title">インストール & 初期設定</div>
+        <div class="card-desc">Node.js のインストールから Claude Code の初回起動まで。API キーの設定方法。</div>
+        <div class="card-tags"><span class="tag">npm install</span><span class="tag">API Key</span><span class="tag">初期設定</span></div>
+        <div class="card-expand-hint">▸ <span class="arrow">›</span> 詳細を見る</div>
+        <div class="card-detail"><div class="card-detail-inner">
+          <ul class="checklist">
+            <li>Node.js 18+ をインストール</li>
+            <li><code>npm install -g @anthropic-ai/claude-code</code></li>
+            <li>Anthropic Console で API キーを取得</li>
+            <li><code>claude</code> コマンドで起動確認</li>
+          </ul>
+          <div class="code-block">
+<span class="comment"># インストール</span>
+<span class="kw">npm</span> install -g @anthropic-ai/claude-code
+
+<span class="comment"># 起動</span>
+<span class="kw">claude</span>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="card" onclick="toggleCard(this)">
+        <span class="card-difficulty">必須</span>
+        <span class="card-icon">📁</span>
+        <div class="card-title">ディレクトリ構成の理解</div>
+        <div class="card-desc">CLAUDE.md、settings.json、メモリシステムの配置と役割を理解する。</div>
+        <div class="card-tags"><span class="tag">CLAUDE.md</span><span class="tag">settings.json</span><span class="tag">memory/</span></div>
+        <div class="card-expand-hint">▸ <span class="arrow">›</span> 詳細を見る</div>
+        <div class="card-detail"><div class="card-detail-inner">
+          <ul class="checklist">
+            <li><code>~/.claude/</code> グローバル設定ディレクトリ</li>
+            <li>CLAUDE.md — プロジェクト固有の指示書</li>
+            <li>settings.json — 権限・フック設定</li>
+            <li>memory/ — 長期記憶ファイル群</li>
+          </ul>
+          <div class="code-block">
+~/.claude/
+├── <span class="str">settings.json</span>  <span class="comment"># 権限・フック</span>
+├── <span class="str">CLAUDE.md</span>      <span class="comment"># グローバル指示</span>
+├── memory/         <span class="comment"># 長期記憶</span>
+└── rules/          <span class="comment"># ルールファイル</span>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="card" onclick="toggleCard(this)">
+        <span class="card-difficulty">推奨</span>
+        <span class="card-icon">🔑</span>
+        <div class="card-title">権限設定 & セキュリティ</div>
+        <div class="card-desc">ツール実行の許可・拒否設定。安全に自律実行させるための権限コントロール。</div>
+        <div class="card-tags"><span class="tag">permissions</span><span class="tag">hooks</span></div>
+        <div class="card-expand-hint">▸ <span class="arrow">›</span> 詳細を見る</div>
+        <div class="card-detail"><div class="card-detail-inner">
+          <ul class="checklist">
+            <li>settings.json で allow/deny を設定</li>
+            <li>危険なコマンドを denylist に追加</li>
+            <li>/update-config スキルで設定変更</li>
+          </ul>
+          <div class="code-block">
+{
+  <span class="str">"permissions"</span>: {
+    <span class="str">"allow"</span>: [<span class="str">"Bash(npm:*)"</span>],
+    <span class="str">"deny"</span>:  [<span class="str">"Bash(rm -rf:*)"</span>]
+  }
+}
+          </div>
+        </div></div>
+      </div>
+
+      <div class="card" onclick="toggleCard(this)">
+        <span class="card-difficulty">推奨</span>
+        <span class="card-icon">🎨</span>
+        <div class="card-title">IDE 統合 & 環境整備</div>
+        <div class="card-desc">VS Code / Cursor との連携。ターミナル設定。作業効率を最大化する環境を整備する。</div>
+        <div class="card-tags"><span class="tag">VS Code</span><span class="tag">Cursor</span><span class="tag">Git</span></div>
+        <div class="card-expand-hint">▸ <span class="arrow">›</span> 詳細を見る</div>
+        <div class="card-detail"><div class="card-detail-inner">
+          <ul class="checklist">
+            <li>VS Code / Cursor の拡張機能を設定</li>
+            <li>ターミナルをプロジェクトルートで開く習慣</li>
+            <li>Git 初期化（claude がコミット履歴を参照）</li>
+            <li>キーボードショートカットのカスタマイズ</li>
+          </ul>
+        </div></div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="divider"><span class="divider-text">▼ 基礎を固めたら次へ</span></div>
+
+  <!-- ===== PHASE 2 ===== -->
+  <section class="phase-section ph2" id="phase2">
+    <div class="phase-header">
+      <div class="phase-num">2</div>
+      <div class="phase-title-block">
+        <h2>⚡ 基本操作の習得</h2>
+        <p>コアコマンドと対話スタイルをマスターする</p>
+      </div>
+      <div class="duration-chip">⏱ Week 1〜2</div>
+    </div>
+    <div class="cards-grid">
+
+      <div class="card" onclick="toggleCard(this)">
+        <span class="card-difficulty">必須</span>
+        <span class="card-icon">💬</span>
+        <div class="card-title">対話型プロンプティング</div>
+        <div class="card-desc">曖昧な指示 vs 具体的な指示の違い。Claude を動かすための言葉の設計術。</div>
+        <div class="card-tags"><span class="tag">プロンプト</span><span class="tag">文脈管理</span></div>
+        <div class="card-expand-hint">▸ <span class="arrow">›</span> 詳細を見る</div>
+        <div class="card-detail"><div class="card-detail-inner">
+          <ul class="checklist">
+            <li>「何を」「なぜ」「どのように」を明示する</li>
+            <li>出力フォーマットを具体的に指定する</li>
+            <li>制約条件を先に伝える</li>
+            <li>段階的に詳細化する会話術</li>
+          </ul>
+        </div></div>
+      </div>
+
+      <div class="card" onclick="toggleCard(this)">
+        <span class="card-difficulty">必須</span>
+        <span class="card-icon">🛠️</span>
+        <div class="card-title">組み込みツールの使い方</div>
+        <div class="card-desc">Read, Write, Edit, Bash, Grep, Glob など各ツールの特性と最適な使い分け。</div>
+        <div class="card-tags"><span class="tag">Read/Write</span><span class="tag">Bash</span><span class="tag">Grep</span></div>
+        <div class="card-expand-hint">▸ <span class="arrow">›</span> 詳細を見る</div>
+        <div class="card-detail"><div class="card-detail-inner">
+          <ul class="checklist">
+            <li>Read — ファイルを読む（cat の代わり）</li>
+            <li>Edit — 差分のみ送信で効率的な編集</li>
+            <li>Bash — システムコマンド実行</li>
+            <li>Grep — コンテンツ検索</li>
+            <li>Glob — ファイルパターン検索</li>
+            <li>Agent — サブエージェント起動</li>
+          </ul>
+        </div></div>
+      </div>
+
+      <div class="card" onclick="toggleCard(this)">
+        <span class="card-difficulty">必須</span>
+        <span class="card-icon">📝</span>
+        <div class="card-title">CLAUDE.md の書き方</div>
+        <div class="card-desc">プロジェクトの指示書。Claude の振る舞いを定義する最重要ファイル。</div>
+        <div class="card-tags"><span class="tag">指示書</span><span class="tag">コンテキスト</span></div>
+        <div class="card-expand-hint">▸ <span class="arrow">›</span> 詳細を見る</div>
+        <div class="card-detail"><div class="card-detail-inner">
+          <ul class="checklist">
+            <li>プロジェクトの目的・技術スタックを記述</li>
+            <li>コーディング規約・禁止事項を明記</li>
+            <li>よく使うコマンドをドキュメント化</li>
+            <li>グローバル (~/.claude/) とローカル (./CLAUDE.md)</li>
+          </ul>
+          <div class="code-block">
+<span class="comment"># プロジェクト概要</span>
+このプロジェクトは...
+
+<span class="comment"># 技術スタック</span>
+- Python 3.11 / FastAPI
+
+<span class="comment"># 禁止事項</span>
+- rm -rf は使わない
+          </div>
+        </div></div>
+      </div>
+
+      <div class="card" onclick="toggleCard(this)">
+        <span class="card-difficulty">推奨</span>
+        <span class="card-icon">🧠</span>
+        <div class="card-title">メモリシステムの活用</div>
+        <div class="card-desc">長期記憶でセッションをまたいで情報を保持。プロジェクト・ユーザー・フィードバックの記憶。</div>
+        <div class="card-tags"><span class="tag">Memory</span><span class="tag">永続化</span></div>
+        <div class="card-expand-hint">▸ <span class="arrow">›</span> 詳細を見る</div>
+        <div class="card-detail"><div class="card-detail-inner">
+          <ul class="checklist">
+            <li>「〜を覚えておいて」で自動保存</li>
+            <li>user / feedback / project / reference の4種類</li>
+            <li>MEMORY.md がインデックスファイル</li>
+            <li>メモリ活用でコンテキストコストを削減</li>
+          </ul>
+        </div></div>
+      </div>
+
+      <div class="card" onclick="toggleCard(this)">
+        <span class="card-difficulty">推奨</span>
+        <span class="card-icon">⌨️</span>
+        <div class="card-title">スラッシュコマンド活用</div>
+        <div class="card-desc">/help, /clear, /status など組み込みコマンド。セッション管理の基本。</div>
+        <div class="card-tags"><span class="tag">/help</span><span class="tag">/clear</span><span class="tag">/compact</span></div>
+        <div class="card-expand-hint">▸ <span class="arrow">›</span> 詳細を見る</div>
+        <div class="card-detail"><div class="card-detail-inner">
+          <ul class="checklist">
+            <li>/help — 利用可能なコマンド一覧</li>
+            <li>/clear — コンテキストをリセット</li>
+            <li>/status — 現在の状態確認</li>
+            <li>/compact — コンテキストを圧縮</li>
+          </ul>
+        </div></div>
+      </div>
+
+      <div class="card" onclick="toggleCard(this)">
+        <span class="card-difficulty">推奨</span>
+        <span class="card-icon">🔄</span>
+        <div class="card-title">コンテキスト管理</div>
+        <div class="card-desc">コンテキストウィンドウの概念理解。長い会話での品質劣化を防ぐテクニック。</div>
+        <div class="card-tags"><span class="tag">コンテキスト</span><span class="tag">コスト削減</span></div>
+        <div class="card-expand-hint">▸ <span class="arrow">›</span> 詳細を見る</div>
+        <div class="card-detail"><div class="card-detail-inner">
+          <ul class="checklist">
+            <li>コンテキストが長いと品質が落ちる仕組みを理解</li>
+            <li>/clear で定期的にリセット</li>
+            <li>ファイルへの書き出しでコンテキスト節約</li>
+            <li>重要情報はメモリに保存してリセット</li>
+          </ul>
+        </div></div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="divider"><span class="divider-text">▼ 基本操作に慣れたら Skill へ</span></div>
+
+  <!-- ===== PHASE 3 ===== -->
+  <section class="phase-section ph3" id="phase3">
+    <div class="phase-header">
+      <div class="phase-num">3</div>
+      <div class="phase-title-block">
+        <h2>🔧 Skill の構築</h2>
+        <p>再利用可能なプロンプトテンプレートを作る</p>
+      </div>
+      <div class="duration-chip">⏱ Week 2〜3</div>
+    </div>
+    <div class="cards-grid">
+
+      <div class="card" onclick="toggleCard(this)">
+        <span class="card-difficulty">必須</span>
+        <span class="card-icon">📋</span>
+        <div class="card-title">Skill とは何か</div>
+        <div class="card-desc">スラッシュコマンドで呼び出せる再利用可能な指示書。コードではなく自然言語で定義。</div>
+        <div class="card-tags"><span class="tag">SKILL.md</span><span class="tag">再利用</span></div>
+        <div class="card-expand-hint">▸ <span class="arrow">›</span> 詳細を見る</div>
+        <div class="card-detail"><div class="card-detail-inner">
+          <ul class="checklist">
+            <li>~/.claude/skills/ ディレクトリに配置</li>
+            <li>/skill-name で呼び出し可能</li>
+            <li>自然言語で手順・制約を記述</li>
+            <li>引数を受け取ることも可能</li>
+          </ul>
+          <div class="code-block">
+<span class="comment"># ~/.claude/skills/code-review.md</span>
+---
+<span class="str">name</span>: code-review
+<span class="str">description</span>: コードレビューを実行
+---
+
+以下の観点でレビューしてください:
+1. バグ・セキュリティリスク
+2. 可読性・保守性
+          </div>
+        </div></div>
+      </div>
+
+      <div class="card" onclick="toggleCard(this)">
+        <span class="card-difficulty">必須</span>
+        <span class="card-icon">✍️</span>
+        <div class="card-title">最初の Skill を作る</div>
+        <div class="card-desc">日常業務の繰り返しタスクを Skill 化。「毎回やること」を自動化する最初の一歩。</div>
+        <div class="card-tags"><span class="tag">自作Skill</span><span class="tag">自動化</span></div>
+        <div class="card-expand-hint">▸ <span class="arrow">›</span> 詳細を見る</div>
+        <div class="card-detail"><div class="card-detail-inner">
+          <ul class="checklist">
+            <li>毎日繰り返す作業をリストアップ</li>
+            <li>手順を自然言語で書き出す</li>
+            <li>SKILL.md に変換して保存</li>
+            <li>/skill-name でテスト実行</li>
+            <li>フィードバックを元に改善</li>
+          </ul>
+        </div></div>
+      </div>
+
+      <div class="card" onclick="toggleCard(this)">
+        <span class="card-difficulty">推奨</span>
+        <span class="card-icon">🔗</span>
+        <div class="card-title">Skill の連鎖・パイプライン</div>
+        <div class="card-desc">複数の Skill を順番に呼び出してワークフローを構築。データの受け渡し方法。</div>
+        <div class="card-tags"><span class="tag">ワークフロー</span><span class="tag">パイプライン</span></div>
+        <div class="card-expand-hint">▸ <span class="arrow">›</span> 詳細を見る</div>
+        <div class="card-detail"><div class="card-detail-inner">
+          <ul class="checklist">
+            <li>Skill A → handoff.json → Skill B のパターン</li>
+            <li>ファイルベースのデータ受け渡し</li>
+            <li>条件分岐は自然言語で記述</li>
+            <li>LEAD が Skill の呼び出し順序を管理</li>
+          </ul>
+        </div></div>
+      </div>
+
+      <div class="card" onclick="toggleCard(this)">
+        <span class="card-difficulty">推奨</span>
+        <span class="card-icon">🎯</span>
+        <div class="card-title">プロンプト品質向上</div>
+        <div class="card-desc">Skill の出力品質を上げるテクニック。制約設計と「constrained but not deterministic」の原則。</div>
+        <div class="card-tags"><span class="tag">品質</span><span class="tag">制約設計</span></div>
+        <div class="card-expand-hint">▸ <span class="arrow">›</span> 詳細を見る</div>
+        <div class="card-detail"><div class="card-detail-inner">
+          <ul class="checklist">
+            <li>制約は「何をすべきか」で書く（how-to ではなく what）</li>
+            <li>❌「20文字以内」→ ✅「一目で内容が伝わるタイトル」</li>
+            <li>品質評価基準を Skill 内に明記する</li>
+            <li>自己評価セクションを入れて再試行を促す</li>
+          </ul>
+        </div></div>
+      </div>
+
+      <div class="card" onclick="toggleCard(this)">
+        <span class="card-difficulty">発展</span>
+        <span class="card-icon">📚</span>
+        <div class="card-title">Skill ライブラリの構築</div>
+        <div class="card-desc">業務別・用途別に Skill を体系的に整理。チームで共有できる Skill コレクションへ。</div>
+        <div class="card-tags"><span class="tag">ライブラリ化</span><span class="tag">チーム共有</span></div>
+        <div class="card-expand-hint">▸ <span class="arrow">›</span> 詳細を見る</div>
+        <div class="card-detail"><div class="card-detail-inner">
+          <ul class="checklist">
+            <li>業務カテゴリ別にディレクトリ分類</li>
+            <li>各 Skill に description を必ず書く</li>
+            <li>バージョン管理（Git）に乗せる</li>
+            <li>使用頻度・効果をトラッキング</li>
+          </ul>
+        </div></div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="divider"><span class="divider-text">▼ Skill をマスターしたら自動化へ</span></div>
+
+  <!-- ===== PHASE 4 ===== -->
+  <section class="phase-section ph4" id="phase4">
+    <div class="phase-header">
+      <div class="phase-num">4</div>
+      <div class="phase-title-block">
+        <h2>🤖 AI 管理 & 自動化</h2>
+        <p>サブエージェントを指揮してAIを管理する</p>
+      </div>
+      <div class="duration-chip">⏱ Week 3〜4</div>
+    </div>
+    <div class="cards-grid">
+
+      <div class="card" onclick="toggleCard(this)">
+        <span class="card-difficulty">重要</span>
+        <span class="card-icon">🏗️</span>
+        <div class="card-title">3レイヤーアーキテクチャ</div>
+        <div class="card-desc">Execution / Judgment / Evolution の3層構造。AIを組織のように管理する設計思想。</div>
+        <div class="card-tags"><span class="tag">LEAD</span><span class="tag">Sub-Agent</span><span class="tag">Evolution</span></div>
+        <div class="card-expand-hint">▸ <span class="arrow">›</span> 詳細を見る</div>
+        <div class="card-detail"><div class="card-detail-inner">
+          <ul class="checklist">
+            <li>Execution: 実行する「手」（安価・高速モデル）</li>
+            <li>Judgment: タスクを割り当てる「管理者」（LEAD）</li>
+            <li>Evolution: システムを改善する「設計者」（高知能モデル）</li>
+            <li>LEAD は指示のみ、実行は絶対にしない</li>
+          </ul>
+        </div></div>
+      </div>
+
+      <div class="card" onclick="toggleCard(this)">
+        <span class="card-difficulty">重要</span>
+        <span class="card-icon">🕹️</span>
+        <div class="card-title">Sub-Agent の起動と管理</div>
+        <div class="card-desc">Agent ツールでサブエージェントを起動。並列実行で処理を高速化するオーケストレーション。</div>
+        <div class="card-tags"><span class="tag">Agent</span><span class="tag">並列処理</span><span class="tag">使い捨て</span></div>
+        <div class="card-expand-hint">▸ <span class="arrow">›</span> 詳細を見る</div>
+        <div class="card-detail"><div class="card-detail-inner">
+          <ul class="checklist">
+            <li>Agent ツールで独立したサブエージェントを起動</li>
+            <li>各エージェントに明確なタスクを1つ割り当て</li>
+            <li>独立したタスクは並列で実行させる</li>
+            <li>結果はファイルに書き出させてから回収</li>
+          </ul>
+        </div></div>
+      </div>
+
+      <div class="card" onclick="toggleCard(this)">
+        <span class="card-difficulty">重要</span>
+        <span class="card-icon">📂</span>
+        <div class="card-title">ファイルベース連携</div>
+        <div class="card-desc">エージェント間のデータ受け渡しはファイル経由。コンテキストを汚染しない設計パターン。</div>
+        <div class="card-tags"><span class="tag">handoff.json</span><span class="tag">digest.json</span></div>
+        <div class="card-expand-hint">▸ <span class="arrow">›</span> 詳細を見る</div>
+        <div class="card-detail"><div class="card-detail-inner">
+          <ul class="checklist">
+            <li>handoff.json — 次エージェントへの最小限の情報</li>
+            <li>digest.json — LEAD が不確かな時だけ読む</li>
+            <li>report.md — 詳細レポート（LEAD は読まない）</li>
+            <li>ファイルパスだけを LEAD に渡す</li>
+          </ul>
+          <div class="code-block">
+{
+  <span class="str">"status"</span>: <span class="str">"success"</span>,
+  <span class="str">"output_files"</span>: [<span class="str">"./result.md"</span>],
+  <span class="str">"summary"</span>: <span class="str">"分析完了: 3件検出"</span>
+}
+          </div>
+        </div></div>
+      </div>
+
+      <div class="card" onclick="toggleCard(this)">
+        <span class="card-difficulty">発展</span>
+        <span class="card-icon">⏰</span>
+        <div class="card-title">スケジュール実行・自動化</div>
+        <div class="card-desc">/schedule で定期実行エージェントを作成。夜間バッチ処理や定期レポートを自動化。</div>
+        <div class="card-tags"><span class="tag">/schedule</span><span class="tag">cron</span></div>
+        <div class="card-expand-hint">▸ <span class="arrow">›</span> 詳細を見る</div>
+        <div class="card-detail"><div class="card-detail-inner">
+          <ul class="checklist">
+            <li>/schedule で定期トリガーを設定</li>
+            <li>毎朝のデイリーレポートを自動生成</li>
+            <li>PR のレビューを自動化</li>
+            <li>データ更新・分析を夜間自動実行</li>
+          </ul>
+        </div></div>
+      </div>
+
+      <div class="card" onclick="toggleCard(this)">
+        <span class="card-difficulty">発展</span>
+        <span class="card-icon">🪝</span>
+        <div class="card-title">Hooks の設定</div>
+        <div class="card-desc">ツール実行前後に自動でコマンドを実行。ログ記録、通知、品質チェックを自動化。</div>
+        <div class="card-tags"><span class="tag">PreHook</span><span class="tag">PostHook</span><span class="tag">ログ</span></div>
+        <div class="card-expand-hint">▸ <span class="arrow">›</span> 詳細を見る</div>
+        <div class="card-detail"><div class="card-detail-inner">
+          <ul class="checklist">
+            <li>PreToolUse — ツール実行前に検証</li>
+            <li>PostToolUse — 実行後にログ記録</li>
+            <li>Stop — セッション終了時にサマリー表示</li>
+            <li>/update-config スキルで設定</li>
+          </ul>
+        </div></div>
+      </div>
+
+      <div class="card" onclick="toggleCard(this)">
+        <span class="card-difficulty">発展</span>
+        <span class="card-icon">💰</span>
+        <div class="card-title">コスト最適化</div>
+        <div class="card-desc">LEAD のコンテキスト最小化でコストを大幅削減。モデル選択と実行頻度の戦略設計。</div>
+        <div class="card-tags"><span class="tag">コスト削減</span><span class="tag">モデル選択</span></div>
+        <div class="card-expand-hint">▸ <span class="arrow">›</span> 詳細を見る</div>
+        <div class="card-detail"><div class="card-detail-inner">
+          <ul class="checklist">
+            <li>LEAD のコンテキストを常に最小に保つ</li>
+            <li>Sub-Agent は安価なモデル (Haiku) を選択</li>
+            <li>Evolution Layer のみ高性能モデル (Opus)</li>
+            <li>バッチ処理で API コール数を削減</li>
+          </ul>
+        </div></div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="divider"><span class="divider-text">▼ 最終フェーズ: 業務アプリ構築へ</span></div>
+
+  <!-- ===== PHASE 5 ===== -->
+  <section class="phase-section ph5" id="phase5">
+    <div class="phase-header">
+      <div class="phase-num">5</div>
+      <div class="phase-title-block">
+        <h2>🏆 業務効率化アプリの構築</h2>
+        <p>実際の業務課題を解決するシステムを作る</p>
+      </div>
+      <div class="duration-chip">⏱ Month 2〜</div>
+    </div>
+    <div class="cards-grid">
+
+      <div class="card" onclick="toggleCard(this)">
+        <span class="card-difficulty">実践</span>
+        <span class="card-icon">📈</span>
+        <div class="card-title">データ分析パイプライン</div>
+        <div class="card-desc">Excel/CSV → 分析 → レポート自動生成。反復的なデータ処理を完全自動化。</div>
+        <div class="card-tags"><span class="tag">データ分析</span><span class="tag">自動レポート</span></div>
+        <div class="card-expand-hint">▸ <span class="arrow">›</span> 詳細を見る</div>
+        <div class="card-detail"><div class="card-detail-inner">
+          <ul class="checklist">
+            <li>データ取り込み Skill を作成</li>
+            <li>クレンジング・変換 Skill</li>
+            <li>分析・インサイト抽出 Skill</li>
+            <li>可視化・レポート生成 Skill</li>
+            <li>全体を LEAD がオーケストレーション</li>
+          </ul>
+        </div></div>
+      </div>
+
+      <div class="card" onclick="toggleCard(this)">
+        <span class="card-difficulty">実践</span>
+        <span class="card-icon">🤝</span>
+        <div class="card-title">GitHub 連携ワークフロー</div>
+        <div class="card-desc">Issue作成・PR レビュー・コードレビューを自動化。開発サイクルを劇的に短縮。</div>
+        <div class="card-tags"><span class="tag">GitHub</span><span class="tag">PR自動化</span><span class="tag">CI/CD</span></div>
+        <div class="card-expand-hint">▸ <span class="arrow">›</span> 詳細を見る</div>
+        <div class="card-detail"><div class="card-detail-inner">
+          <ul class="checklist">
+            <li>/github-issues で Issue を自動作成</li>
+            <li>/work-start でブランチ・PR 準備</li>
+            <li>/work-end で PR 作成・マージ</li>
+            <li>コードレビュー Skill を作成</li>
+          </ul>
+        </div></div>
+      </div>
+
+      <div class="card" onclick="toggleCard(this)">
+        <span class="card-difficulty">実践</span>
+        <span class="card-icon">📧</span>
+        <div class="card-title">コンテンツ生成システム</div>
+        <div class="card-desc">資料・メール・レポートを自動生成。ブランドトーンを保ちながら大量コンテンツを作成。</div>
+        <div class="card-tags"><span class="tag">コンテンツ</span><span class="tag">自動生成</span></div>
+        <div class="card-expand-hint">▸ <span class="arrow">›</span> 詳細を見る</div>
+        <div class="card-detail"><div class="card-detail-inner">
+          <ul class="checklist">
+            <li>トーン・スタイルガイドを Skill に埋め込む</li>
+            <li>テンプレート + LLM の組み合わせ</li>
+            <li>承認フローを自動化</li>
+            <li>多言語対応を Skill で実現</li>
+          </ul>
+        </div></div>
+      </div>
+
+      <div class="card" onclick="toggleCard(this)">
+        <span class="card-difficulty">実践</span>
+        <span class="card-icon">🔍</span>
+        <div class="card-title">社内知識ベース構築</div>
+        <div class="card-desc">社内ドキュメントを AI が検索・回答。FAQ 自動化でサポートコストを削減。</div>
+        <div class="card-tags"><span class="tag">RAG</span><span class="tag">知識管理</span></div>
+        <div class="card-expand-hint">▸ <span class="arrow">›</span> 詳細を見る</div>
+        <div class="card-detail"><div class="card-detail-inner">
+          <ul class="checklist">
+            <li>社内ドキュメントをインデックス化</li>
+            <li>質問応答 Skill を構築</li>
+            <li>回答の根拠となる文書を引用</li>
+            <li>定期的な知識更新を自動化</li>
+          </ul>
+        </div></div>
+      </div>
+
+      <div class="card" onclick="toggleCard(this)">
+        <span class="card-difficulty">発展</span>
+        <span class="card-icon">🔁</span>
+        <div class="card-title">フィードバックループ構築</div>
+        <div class="card-desc">システムの自己進化。タスクログ → レビュー → 根本原因診断 → Skill 改善のサイクル。</div>
+        <div class="card-tags"><span class="tag">自己改善</span><span class="tag">ログ分析</span></div>
+        <div class="card-expand-hint">▸ <span class="arrow">›</span> 詳細を見る</div>
+        <div class="card-detail"><div class="card-detail-inner">
+          <ul class="checklist">
+            <li>task_log.json で全実行を記録</li>
+            <li>review_log.json でフィードバックを蓄積</li>
+            <li>diagnosis_log.json で根本原因を特定</li>
+            <li>〜100件溜まったらバッチ改善を実施</li>
+            <li>出力を修正せず、Skill を修正する</li>
+          </ul>
+        </div></div>
+      </div>
+
+      <div class="card" onclick="toggleCard(this)">
+        <span class="card-difficulty">最終目標</span>
+        <span class="card-icon">🚀</span>
+        <div class="card-title">MCP サーバー & API 連携</div>
+        <div class="card-desc">外部サービスを Claude Code に接続。Slack、Notion、Salesforce などとシームレスに統合。</div>
+        <div class="card-tags"><span class="tag">MCP</span><span class="tag">API統合</span><span class="tag">外部連携</span></div>
+        <div class="card-expand-hint">▸ <span class="arrow">›</span> 詳細を見る</div>
+        <div class="card-detail"><div class="card-detail-inner">
+          <ul class="checklist">
+            <li>MCP サーバーの概念と設定方法</li>
+            <li>公式 MCP サーバー（GitHub, Slack, etc.）</li>
+            <li>カスタム MCP サーバーの作成</li>
+            <li>Claude API を使ったアプリ開発</li>
+          </ul>
+        </div></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== SKILL MAP ===== -->
+  <div class="divider"><span class="divider-text">🗺️ スキルマップ</span></div>
+
+  <div class="skill-map" id="skills">
+    <div class="skill-map-title">習得スキル全体マップ</div>
+    <div class="skill-grid">
+      <div class="skill-node"><div class="skill-node-icon">💻</div><div class="skill-node-name">環境構築</div><div class="skill-node-level lvl-1">Phase 1</div></div>
+      <div class="skill-node"><div class="skill-node-icon">📝</div><div class="skill-node-name">プロンプト設計</div><div class="skill-node-level lvl-2">Phase 2</div></div>
+      <div class="skill-node"><div class="skill-node-icon">🛠️</div><div class="skill-node-name">Skill作成</div><div class="skill-node-level lvl-3">Phase 3</div></div>
+      <div class="skill-node"><div class="skill-node-icon">🤖</div><div class="skill-node-name">Agent管理</div><div class="skill-node-level lvl-4">Phase 4</div></div>
+      <div class="skill-node"><div class="skill-node-icon">🏗️</div><div class="skill-node-name">アーキテクチャ</div><div class="skill-node-level lvl-4">Phase 4</div></div>
+      <div class="skill-node"><div class="skill-node-icon">🧠</div><div class="skill-node-name">メモリ管理</div><div class="skill-node-level lvl-2">Phase 2</div></div>
+      <div class="skill-node"><div class="skill-node-icon">🔗</div><div class="skill-node-name">ワークフロー</div><div class="skill-node-level lvl-3">Phase 3</div></div>
+      <div class="skill-node"><div class="skill-node-icon">⏰</div><div class="skill-node-name">スケジュール</div><div class="skill-node-level lvl-4">Phase 4</div></div>
+      <div class="skill-node"><div class="skill-node-icon">💰</div><div class="skill-node-name">コスト最適化</div><div class="skill-node-level lvl-4">Phase 4</div></div>
+      <div class="skill-node"><div class="skill-node-icon">🔌</div><div class="skill-node-name">MCP統合</div><div class="skill-node-level lvl-5">Phase 5</div></div>
+      <div class="skill-node"><div class="skill-node-icon">🔑</div><div class="skill-node-name">権限設計</div><div class="skill-node-level lvl-1">Phase 1</div></div>
+      <div class="skill-node"><div class="skill-node-icon">🪝</div><div class="skill-node-name">Hooks設定</div><div class="skill-node-level lvl-4">Phase 4</div></div>
+      <div class="skill-node"><div class="skill-node-icon">📊</div><div class="skill-node-name">観測性・ログ</div><div class="skill-node-level lvl-4">Phase 4</div></div>
+      <div class="skill-node"><div class="skill-node-icon">🔁</div><div class="skill-node-name">自己進化設計</div><div class="skill-node-level lvl-5">Phase 5</div></div>
+      <div class="skill-node"><div class="skill-node-icon">🚀</div><div class="skill-node-name">本番運用</div><div class="skill-node-level lvl-5">Phase 5</div></div>
+    </div>
+  </div>
+
+  <!-- ===== TOOLS ===== -->
+  <div class="tools-section">
+    <div class="section-label">Built-in Skills</div>
+    <h3 style="font-size:20px;font-weight:800;color:var(--text);margin-bottom:6px;">活用できるビルトインスキル</h3>
+    <p style="font-size:14px;color:var(--text-muted);margin-bottom:20px;">Claude Code に標準搭載されている便利なスラッシュコマンド</p>
+
+    <div class="tools-tabs">
+      <button class="tab-btn active" onclick="showTab('dev',this)">開発</button>
+      <button class="tab-btn" onclick="showTab('data',this)">データ</button>
+      <button class="tab-btn" onclick="showTab('mgmt',this)">管理</button>
+      <button class="tab-btn" onclick="showTab('ai',this)">AI構築</button>
+    </div>
+
+    <div id="tab-dev" class="tool-cards">
+      <div class="tool-card"><div class="tool-card-icon">🔀</div><div class="tool-card-name">/work-start</div><div class="tool-card-desc">ブランチ・PR作成を自動化</div></div>
+      <div class="tool-card"><div class="tool-card-icon">✅</div><div class="tool-card-name">/work-end</div><div class="tool-card-desc">PR作成・マージを自動化</div></div>
+      <div class="tool-card"><div class="tool-card-icon">📋</div><div class="tool-card-name">/github-tasks</div><div class="tool-card-desc">GitHubタスクを整理</div></div>
+      <div class="tool-card"><div class="tool-card-icon">🐛</div><div class="tool-card-name">/github-issues</div><div class="tool-card-desc">Issueを作成・管理</div></div>
+      <div class="tool-card"><div class="tool-card-icon">✨</div><div class="tool-card-name">/simplify</div><div class="tool-card-desc">コードの品質改善</div></div>
+    </div>
+
+    <div id="tab-data" class="tool-cards" style="display:none">
+      <div class="tool-card"><div class="tool-card-icon">📥</div><div class="tool-card-name">/freeasy-download</div><div class="tool-card-desc">アンケートデータDL</div></div>
+      <div class="tool-card"><div class="tool-card-icon">🗄️</div><div class="tool-card-name">/freeasy-ingest</div><div class="tool-card-desc">CSVをDBに投入</div></div>
+      <div class="tool-card"><div class="tool-card-icon">📊</div><div class="tool-card-name">/freeasy-analyze</div><div class="tool-card-desc">データ分析を実行</div></div>
+    </div>
+
+    <div id="tab-mgmt" class="tool-cards" style="display:none">
+      <div class="tool-card"><div class="tool-card-icon">⚙️</div><div class="tool-card-name">/update-config</div><div class="tool-card-desc">settings.jsonを設定</div></div>
+      <div class="tool-card"><div class="tool-card-icon">⌨️</div><div class="tool-card-name">/keybindings</div><div class="tool-card-desc">キーバインドをカスタマイズ</div></div>
+      <div class="tool-card"><div class="tool-card-icon">⏰</div><div class="tool-card-name">/schedule</div><div class="tool-card-desc">定期実行を設定</div></div>
+      <div class="tool-card"><div class="tool-card-icon">📝</div><div class="tool-card-name">/session-log</div><div class="tool-card-desc">セッションをMD保存</div></div>
+      <div class="tool-card"><div class="tool-card-icon">🔄</div><div class="tool-card-name">/loop</div><div class="tool-card-desc">定期ポーリングを実行</div></div>
+    </div>
+
+    <div id="tab-ai" class="tool-cards" style="display:none">
+      <div class="tool-card"><div class="tool-card-icon">🧠</div><div class="tool-card-name">/claude-api</div><div class="tool-card-desc">Claude APIアプリを構築</div></div>
+      <div class="tool-card"><div class="tool-card-icon">💬</div><div class="tool-card-name">/codex4claude</div><div class="tool-card-desc">Claude vs Codex の議論</div></div>
+    </div>
+  </div>
+
+  <!-- ===== GOAL BOX ===== -->
+  <div class="goal-box">
+    <h2>マスター達成で、<span>AIを指揮する人</span>になる</h2>
+    <p>Claude Code を習得した後、あなたはAIを「使う人」から<br><strong>AIチームを管理・設計する人</strong>へと進化します。</p>
+    <div class="goal-items">
+      <div class="goal-item">
+        <div class="goal-item-icon">⚡</div>
+        <div class="goal-item-text">繰り返し作業を完全自動化</div>
+      </div>
+      <div class="goal-item">
+        <div class="goal-item-icon">🤖</div>
+        <div class="goal-item-text">AIエージェントを自分で設計</div>
+      </div>
+      <div class="goal-item">
+        <div class="goal-item-icon">📈</div>
+        <div class="goal-item-text">業務効率を10倍に向上</div>
+      </div>
+      <div class="goal-item">
+        <div class="goal-item-icon">🏗️</div>
+        <div class="goal-item-text">業務アプリを自力で構築</div>
+      </div>
+      <div class="goal-item">
+        <div class="goal-item-icon">🔁</div>
+        <div class="goal-item-text">自己進化するシステムを作る</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="text-align:center; padding: 32px 0; color: var(--text-muted); font-size: 13px; border-top: 1px solid var(--border);">
+    Claude Code マスターロードマップ — 2026年版
+  </div>
+
+</div><!-- end container -->
+
+<script>
+  function toggleCard(el) {
+    const wasExpanded = el.classList.contains('expanded');
+    el.closest('.cards-grid')?.querySelectorAll('.card').forEach(c => c.classList.remove('expanded'));
+    if (!wasExpanded) el.classList.add('expanded');
+  }
+
+  function scrollTo(id) {
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function showTab(tab, btn) {
+    document.querySelectorAll('.tool-cards').forEach(t => t.style.display = 'none');
+    document.getElementById('tab-' + tab).style.display = 'grid';
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  // Scroll-triggered animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.05, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.phase-section').forEach(el => observer.observe(el));
+
+  // Card stagger on scroll
+  const cardObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const cards = entry.target.querySelectorAll('.card');
+        cards.forEach((card, i) => {
+          setTimeout(() => {
+            card.style.opacity = '1';
+            card.style.transform = 'translateY(0)';
+          }, i * 80);
+        });
+      }
+    });
+  }, { threshold: 0.05 });
+
+  document.querySelectorAll('.cards-grid').forEach(grid => {
+    grid.querySelectorAll('.card').forEach(card => {
+      card.style.opacity = '0';
+      card.style.transform = 'translateY(20px)';
+      card.style.transition = 'opacity 0.4s ease, transform 0.4s ease, box-shadow 0.3s, border-color 0.3s, background 0.3s';
+    });
+    cardObserver.observe(grid);
+  });
+</script>
+</body>
+</html>
